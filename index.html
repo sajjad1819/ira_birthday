@@ -4,12 +4,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+
 <title>Birthday Surprise — Pretty Girl</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Great+Vibes&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
+
+/* =========================
+   GENERAL STYLE
+========================= */
+
 :root {
     --pink: #f7a9c8;
     --deep: #a94e75;
@@ -30,15 +38,16 @@ body {
     margin: 0;
     background: #ffeaf3;
     color: var(--ink);
-    font-family: Quicksand, sans-serif;
+    font-family: 'Quicksand', sans-serif;
     overflow-x: hidden;
 }
 
-body:before {
+body::before {
     content: "";
     position: fixed;
     inset: 0;
     z-index: -2;
+
     background:
         radial-gradient(circle at 15% 20%, #fff7fb 0 8%, transparent 30%),
         radial-gradient(circle at 85% 70%, #f8c5d9 0 5%, transparent 28%),
@@ -52,13 +61,13 @@ button {
 }
 
 .script {
-    font-family: "Great Vibes", cursive;
+    font-family: 'Great Vibes', cursive;
     color: #a45478;
     font-weight: 400;
 }
 
 .serif {
-    font-family: "DM Serif Display", serif;
+    font-family: 'DM Serif Display', serif;
 }
 
 section {
@@ -102,6 +111,8 @@ h2 {
     font-size: .98rem;
 }
 
+/* DECORATION */
+
 .decor {
     position: absolute;
     opacity: .65;
@@ -132,13 +143,16 @@ h2 {
         opacity: 0;
         transform: translateY(25px);
     }
+
     to {
         opacity: 1;
         transform: none;
     }
 }
 
-/* OPENING */
+/* =========================
+   OPENING
+========================= */
 
 #opening {
     min-height: 100svh;
@@ -180,17 +194,31 @@ h2 {
     font-weight: 700;
 }
 
+.tap:hover {
+    background: #fce1ed;
+}
+
 .hint {
     font-size: .8rem;
     margin-top: 12px;
     color: #b16b89;
 }
 
-/* MAIN */
+/* =========================
+   MAIN
+========================= */
 
 #main {
     display: none;
 }
+
+#main section {
+    animation: rise .9s both;
+}
+
+/* =========================
+   CALENDAR
+========================= */
 
 .calendar-card {
     width: min(330px, 90vw);
@@ -204,7 +232,7 @@ h2 {
 }
 
 .month {
-    font-family: "DM Serif Display";
+    font-family: 'DM Serif Display', serif;
     font-size: 1.8rem;
 }
 
@@ -221,13 +249,15 @@ h2 {
 }
 
 .today {
-    background: #fff;
+    background: white;
     color: #c34f81;
     border-radius: 50%;
     font-weight: 700;
 }
 
-/* SPOTIFY */
+/* =========================
+   SPOTIFY PLAYER
+========================= */
 
 .spotify-wrap {
     width: min(420px, 100%);
@@ -235,12 +265,20 @@ h2 {
     border-radius: 16px;
     overflow: hidden;
     box-shadow: 0 12px 28px #9c567233;
+    background: #fff;
+}
+
+.spotify-wrap iframe {
+    display: block;
+    width: 100%;
+    height: 352px;
+    border: none;
 }
 
 .spotify-fallback {
     width: min(420px, 100%);
-    margin: 12px auto 0;
-    padding: 15px 16px;
+    margin: 15px auto 0;
+    padding: 18px;
     background: #fff8fb;
     border: 1px solid #f1c6d8;
     border-radius: 16px;
@@ -250,9 +288,9 @@ h2 {
 .spotify-note {
     display: block;
     font-size: .82rem;
-    line-height: 1.6;
+    line-height: 1.7;
     color: #9d627c;
-    margin-bottom: 11px;
+    margin-bottom: 12px;
 }
 
 .spotify-link {
@@ -263,7 +301,7 @@ h2 {
     padding: 11px 20px;
     border-radius: 30px;
     background: #1DB954;
-    color: #fff;
+    color: white;
     text-decoration: none;
     font-weight: 700;
     font-size: .9rem;
@@ -271,10 +309,12 @@ h2 {
 
 .spotify-link:hover {
     background: #169c46;
-    color: #fff;
+    color: white;
 }
 
-/* PROFILE */
+/* =========================
+   PROFILE
+========================= */
 
 .profile-section {
     background: linear-gradient(135deg, #f8dce8aa, #fff8fbcc);
@@ -284,11 +324,13 @@ h2 {
     max-width: 570px;
     margin: auto;
     padding: 34px 20px 28px;
+
     background: repeating-linear-gradient(
         45deg,
         #fff7fb 0 14px,
         #fbe5ef 14px 28px
     );
+
     border: 1px solid #f5c5d9;
     border-radius: 28px;
     box-shadow: 0 20px 50px #c27b9930;
@@ -298,9 +340,11 @@ h2 {
     width: min(270px, 70vw);
     aspect-ratio: 1;
     margin: 20px auto;
+
     clip-path: path(
         "M 135 245 C 110 220 5 155 10 78 C 15 10 100 0 135 55 C 170 0 255 10 260 78 C 265 155 160 220 135 245 Z"
     );
+
     background: linear-gradient(145deg, #e8a4bd, #fff1f7);
     padding: 9px;
     filter: drop-shadow(0 12px 8px #a34d7433);
@@ -321,7 +365,9 @@ h2 {
     font-size: 3rem;
 }
 
-/* LETTER */
+/* =========================
+   LETTER
+========================= */
 
 .paper {
     width: min(610px, 95%);
@@ -335,20 +381,20 @@ h2 {
     text-align: center;
 }
 
-.paper:before,
-.paper:after {
+.paper::before,
+.paper::after {
     content: "✿";
     position: absolute;
     color: #e99ab8;
     font-size: 2rem;
 }
 
-.paper:before {
+.paper::before {
     top: 8px;
     left: 14px;
 }
 
-.paper:after {
+.paper::after {
     bottom: 8px;
     right: 14px;
 }
@@ -360,11 +406,13 @@ h2 {
 }
 
 .paper p {
-    font-family: "DM Serif Display", serif;
+    font-family: 'DM Serif Display', serif;
     font-size: 1.08rem;
 }
 
-/* GALLERY */
+/* =========================
+   GALLERY
+========================= */
 
 #gallery {
     background: repeating-linear-gradient(
@@ -377,7 +425,7 @@ h2 {
 
 .gallery-title {
     display: inline-block;
-    background: #fff;
+    background: white;
     border: 2px solid #bd8b72;
     border-radius: 20px;
     padding: 17px 28px;
@@ -416,13 +464,15 @@ h2 {
 
 .photo span {
     display: block;
-    font-family: "Great Vibes";
+    font-family: 'Great Vibes', cursive;
     font-size: 1.4rem;
     margin-top: 8px;
     color: #a75c7d;
 }
 
-/* MESSAGE */
+/* =========================
+   MESSAGE
+========================= */
 
 .message-card {
     max-width: 540px;
@@ -442,7 +492,9 @@ h2 {
     display: block;
 }
 
-/* CLOSING */
+/* =========================
+   CLOSING
+========================= */
 
 .closing-card {
     max-width: 580px;
@@ -475,16 +527,19 @@ footer {
     font-size: .75rem;
 }
 
-#main section {
-    animation: rise .9s both;
-}
-
-/* RESPONSIVE */
+/* =========================
+   RESPONSIVE
+========================= */
 
 @media(max-width: 650px) {
+
     section {
         padding: 65px 16px;
         min-height: auto;
+    }
+
+    #opening {
+        min-height: 100svh;
     }
 
     .gallery {
@@ -511,13 +566,25 @@ footer {
     .closing-card h2 {
         font-size: 2.8rem;
     }
+
+    .message-card {
+        padding: 25px 20px;
+    }
+
+    .spotify-wrap iframe {
+        height: 352px;
+    }
 }
+
 </style>
 </head>
 
 <body>
 
-<!-- OPENING -->
+<!-- =========================
+     OPENING
+========================= -->
+
 <section id="opening">
 
     <span class="decor d1">🌸</span>
@@ -527,15 +594,21 @@ footer {
 
     <div class="intro">
 
-        <div class="eyebrow">a little surprise for you</div>
+        <div class="eyebrow">
+            a little surprise for you
+        </div>
 
         <h1 class="script">
             Happy Birthday<br>
-            <span style="font-size:.68em">Pretty Girl</span>
+            <span style="font-size:.68em">
+                Pretty Girl
+            </span>
         </h1>
 
         <div class="gift" id="openGift"
-             role="button" aria-label="Open birthday gift">
+             role="button"
+             tabindex="0"
+             aria-label="Open birthday gift">
             🎁
         </div>
 
@@ -543,16 +616,23 @@ footer {
             Tap to open
         </button>
 
-        <div class="hint">made with love, just for you ♡</div>
+        <div class="hint">
+            made with love, just for you ♡
+        </div>
 
     </div>
+
 </section>
 
 
-<!-- MAIN CONTENT -->
+<!-- =========================
+     MAIN CONTENT
+========================= -->
+
 <div id="main">
 
     <!-- BIRTHDAY -->
+
     <section id="birthday">
 
         <span class="decor d1">🌷</span>
@@ -560,60 +640,97 @@ footer {
 
         <div class="wrap">
 
-            <div class="eyebrow">today is all about you</div>
+            <div class="eyebrow">
+                today is all about you
+            </div>
 
-            <h2 class="script">December's Day</h2>
+            <h2 class="script">
+                December's Day
+            </h2>
 
             <p class="lead">
                 Hari yang spesial untuk seseorang yang juga spesial.
-                Semoga hari ini dipenuhi hal-hal indah, tawa, dan cinta.
+                Semoga hari ini dipenuhi hal-hal indah,
+                tawa, dan cinta.
             </p>
+
+            <!-- CALENDAR -->
 
             <div class="calendar-card">
 
-                <div class="month">December ♡</div>
+                <div class="month">
+                    December ♡
+                </div>
 
                 <div class="days">
-                    <span>S</span><span>M</span><span>T</span>
-                    <span>W</span><span>T</span><span>F</span>
+
+                    <span>S</span>
+                    <span>M</span>
+                    <span>T</span>
+                    <span>W</span>
+                    <span>T</span>
+                    <span>F</span>
                     <span>S</span>
 
-                    <span></span><span></span><span>1</span>
-                    <span>2</span><span>3</span><span>4</span>
+                    <span></span>
+                    <span></span>
+                    <span>1</span>
+                    <span>2</span>
+                    <span>3</span>
+                    <span>4</span>
                     <span class="today">5</span>
 
-                    <span>6</span><span>7</span><span>8</span>
-                    <span>9</span><span>10</span><span>11</span>
+                    <span>6</span>
+                    <span>7</span>
+                    <span>8</span>
+                    <span>9</span>
+                    <span>10</span>
+                    <span>11</span>
                     <span>12</span>
 
-                    <span>13</span><span>14</span><span>15</span>
-                    <span>16</span><span>17</span><span>18</span>
+                    <span>13</span>
+                    <span>14</span>
+                    <span>15</span>
+                    <span>16</span>
+                    <span>17</span>
+                    <span>18</span>
                     <span>19</span>
 
-                    <span>20</span><span>21</span><span>22</span>
-                    <span>23</span><span>24</span><span>25</span>
+                    <span>20</span>
+                    <span>21</span>
+                    <span>22</span>
+                    <span>23</span>
+                    <span>24</span>
+                    <span>25</span>
                     <span>26</span>
 
-                    <span>27</span><span>28</span><span>29</span>
-                    <span>30</span><span>31</span>
+                    <span>27</span>
+                    <span>28</span>
+                    <span>29</span>
+                    <span>30</span>
+                    <span>31</span>
+
                 </div>
 
             </div>
 
-            <div class="eyebrow">nyalakan musiknya dulu yuk!</div>
+            <!-- SPOTIFY -->
+
+            <div class="eyebrow">
+                nyalakan musiknya dulu yuk! ♡
+            </div>
 
             <div class="spotify-wrap">
 
                 <iframe
                     id="spotifyPlayer"
-                    style="border-radius:16px;display:block"
-                    src="https://open.spotify.com/track/4CRjMQjtLJRvFSbqPC9DVz?si=0f69f33e42684125?utm_source=generator&theme=0"
+                    src="https://open.spotify.com/embed/track/4CRjMQjtLJRvFSbqPC9DVz?utm_source=generator&theme=0"
                     width="100%"
-                    height="152"
+                    height="352"
                     frameborder="0"
                     allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
                     loading="eager"
-                    title="Spotify player — Happy Birthday">
+                    title="Birthday Special Song">
                 </iframe>
 
             </div>
@@ -621,12 +738,14 @@ footer {
             <div class="spotify-fallback">
 
                 <span class="spotify-note">
-                    Kalau pemutar tidak tampil, kamu tetap bisa
-                    mendengarkan lagunya lewat Spotify 💗
+                    A little song for you ♡
+                    Enjoy this special moment and listen to our song.
+                    Jika pemutar tidak bisa digunakan,
+                    buka lagu melalui Spotify.
                 </span>
 
                 <a class="spotify-link"
-                   href="https://open.spotify.com/track/4CRjMQjtLJRvFSbqPC9DVz?si=0f69f33e42684125"
+                   href="https://open.spotify.com/track/4CRjMQjtLJRvFSbqPC9DVz"
                    target="_blank"
                    rel="noopener">
 
@@ -637,10 +756,12 @@ footer {
             </div>
 
         </div>
+
     </section>
 
 
     <!-- PROFILE -->
+
     <section class="profile-section" id="pretty">
 
         <span class="decor d1">🌼</span>
@@ -650,26 +771,36 @@ footer {
 
             <div class="profile-card">
 
-                <div class="script">Pretty Girl</div>
-
-                <div class="heart-frame">
-                    <img src="1.jpeg" alt="Foto spesial">
+                <div class="script">
+                    Pretty Girl
                 </div>
 
-                <div class="ribbon">🎀</div>
+                <div class="heart-frame">
+
+                    <img src="1.jpeg"
+                         alt="Foto spesial">
+
+                </div>
+
+                <div class="ribbon">
+                    🎀
+                </div>
 
                 <p class="lead">
-                    Today is your day. Semoga hari ini dipenuhi
-                    senyum, hal-hal baik, dan kenangan baik tentang kita.
+                    Today is your day.
+                    Semoga hari ini dipenuhi senyum,
+                    hal-hal baik, dan kenangan baik tentang kita.
                 </p>
 
             </div>
 
         </div>
+
     </section>
 
 
     <!-- LETTER -->
+
     <section id="letter">
 
         <span class="decor d1">🐻</span>
@@ -677,34 +808,53 @@ footer {
 
         <div class="wrap">
 
-            <div class="eyebrow">a letter from my heart</div>
+            <div class="eyebrow">
+                a letter from my heart
+            </div>
 
-            <h2 class="script">Letter for you</h2>
+            <h2 class="script">
+                Letter for you
+            </h2>
 
             <div class="paper">
 
-                <span class="envelope">💌</span>
+                <span class="envelope">
+                    💌
+                </span>
 
                 <p>
-                    <strong>Happy Birthday, Beautiful Girl!</strong>
+                    <strong>
+                        Happy Birthday, Beautiful Girl!
+                    </strong>
                 </p>
 
                 <p>
-                    Happy birthday sayangkuuu cintakuuuu, semoga bertambahnya umur ini menjadi pribadi yg lebih baik lagi, sehat sejara jasmani dan rohani, dipanjangkan umurnya, dilimpahkan rezekinya.
-                </p>
-                <p>
-                    Terima kasih ya sayang sudah hadir di hidupku dan juga menjadi seseorang
-                    yang membawa banyak hal baik untuk orang-orang
-                    di sekitar syg. Semoga hari ini penuh dengan
-                    kebahagiaan, cinta, dan kejutan manis yang
-                    bikin sayang terus tersenyum.
+                    Happy birthday sayangkuuu cintakuuuu,
+                    semoga bertambahnya umur ini menjadi
+                    pribadi yg lebih baik lagi, sehat secara
+                    jasmani dan rohani, dipanjangkan umurnya,
+                    dilimpahkan rezekinya.
                 </p>
 
                 <p>
-                    Semoga semua harapan syg di umur yang sekarang satu per satu menjadi
-                    nyata. Jangan pernah berhenti menjadi dirimu
-                    yang luar biasa. You deserve all the happiness
-                    in the world.
+                    Terima kasih ya sayang sudah hadir di
+                    hidupku dan juga menjadi seseorang yang
+                    membawa banyak hal baik untuk orang-orang
+                    di sekitar syg.
+
+                    Semoga hari ini penuh dengan kebahagiaan,
+                    cinta, dan kejutan manis yang bikin sayang
+                    terus tersenyum.
+                </p>
+
+                <p>
+                    Semoga semua harapan syg di umur yang
+                    sekarang satu per satu menjadi nyata.
+
+                    Jangan pernah berhenti menjadi dirimu
+                    yang luar biasa.
+
+                    You deserve all the happiness in the world.
                 </p>
 
                 <p style="font-family:'Great Vibes';font-size:2rem;color:#b66b8c">
@@ -714,17 +864,21 @@ footer {
             </div>
 
         </div>
+
     </section>
 
 
     <!-- GALLERY -->
+
     <section id="gallery">
 
         <div class="wrap">
 
             <div class="gallery-title">
 
-                <div style="font-size:1.8rem">🐻</div>
+                <div style="font-size:1.8rem">
+                    🐻
+                </div>
 
                 <strong>
                     Kumpulan foto my<br>
@@ -778,10 +932,12 @@ footer {
             </div>
 
         </div>
+
     </section>
 
 
     <!-- MESSAGE -->
+
     <section id="just">
 
         <span class="decor d1">🍰</span>
@@ -789,18 +945,24 @@ footer {
 
         <div class="wrap">
 
-            <h2 class="script">Just for you</h2>
+            <h2 class="script">
+                Just for you
+            </h2>
 
             <div class="message-card">
 
-                <span class="script">A little wish ♡</span>
+                <span class="script">
+                    A little wish ♡
+                </span>
 
-                Kalau ada satu hal yang pengen aku sampaikan
-                hari ini,  semoga sayang selalu
-                dikelilingi orang-orang yang tulus, hal-hal
-                yang baik, dan momen-momen sederhana yang bikin
-                hati sayang tenang. Jangan pernah jadi sempurna
-                buat jadi seseorang yang berarti, karena menjadi
+                Kalau ada satu hal yang pengen aku
+                sampaikan hari ini, semoga sayang selalu
+                dikelilingi orang-orang yang tulus,
+                hal-hal yang baik, dan momen-momen
+                sederhana yang bikin hati sayang tenang.
+
+                Jangan pernah jadi sempurna buat jadi
+                seseorang yang berarti, karena menjadi
                 diri sendiri aja sudah lebih dari cukup.
 
                 <p style="text-align:center;margin:24px 0 0">
@@ -812,10 +974,12 @@ footer {
             </div>
 
         </div>
+
     </section>
 
 
     <!-- CLOSING -->
+
     <section id="closing">
 
         <span class="decor d1">🌹</span>
@@ -829,17 +993,21 @@ footer {
                     Closing
                 </div>
 
-                <img src="8.jpeg" alt="Birthday girl">
+                <img src="8.jpeg"
+                     alt="Birthday girl">
 
                 <h2 class="script">
                     That's all for this little surprise
                 </h2>
 
                 <p class="lead">
-                    Semoga kebahagiaan kecil ini bisa menemani
-                    harimu. Tetap jadi pribadi yang hangat,
-                    kuat, dan penuh cahaya. Happy birthday,
-                    pretty girl! ♡
+                    Semoga kebahagiaan kecil ini bisa
+                    menemani harimu.
+
+                    Tetap jadi pribadi yang hangat,
+                    kuat, dan penuh cahaya.
+
+                    Happy birthday, pretty girl! ♡
                 </p>
 
                 <div style="font-size:2rem">
@@ -849,7 +1017,9 @@ footer {
             </div>
 
         </div>
+
     </section>
+
 
     <footer>
         Made with ♡ especially for you
@@ -858,32 +1028,66 @@ footer {
 </div>
 
 
+<!-- =========================
+     JAVASCRIPT
+========================= -->
+
 <script>
 
 // Fungsi membuka hadiah
 function openSurprise() {
 
     const gift = document.getElementById("openGift");
+    const opening = document.getElementById("opening");
+    const main = document.getElementById("main");
 
+    // Animasi hadiah
     gift.style.transform = "scale(1.35) rotate(12deg)";
     gift.style.opacity = "0";
 
     setTimeout(() => {
 
-        document.getElementById("opening").style.display = "none";
+        // Sembunyikan halaman pembuka
+        opening.style.display = "none";
 
-        document.getElementById("main").style.display = "block";
+        // Tampilkan halaman utama
+        main.style.display = "block";
 
-        window.scrollTo(0, 0);
+        // Kembali ke atas halaman
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+
+        // Muat ulang Spotify setelah interaksi
+        const player = document.getElementById("spotifyPlayer");
+
+        player.src =
+            "https://open.spotify.com/embed/track/4CRjMQjtLJRvFSbqPC9DVz?utm_source=generator&theme=0";
 
     }, 450);
 
 }
 
-// Klik pada hadiah
+// Klik tombol hadiah
 document.getElementById("openGift").addEventListener(
     "click",
     openSurprise
+);
+
+// Mendukung tombol Enter dan Space
+document.getElementById("openGift").addEventListener(
+    "keydown",
+    function(event) {
+
+        if (event.key === "Enter" || event.key === " ") {
+
+            event.preventDefault();
+            openSurprise();
+
+        }
+
+    }
 );
 
 </script>
